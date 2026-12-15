@@ -11,6 +11,8 @@ add_executable(aqualife
     src/environment.cpp
     src/water.cpp
     src/particles.cpp
+    src/decor.cpp
+    src/room.cpp
 )
 
 target_include_directories(aqualife PRIVATE include)

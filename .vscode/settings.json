@@ -1,10 +1,10 @@
 {
   "cmake.generator": "Ninja",
-  "cmake.cmakePath": "C:/msys64/ucrt64/bin/cmake.exe",
+  "cmake.cmakePath": "C:/GraphicsLab/ucrt64/bin/cmake.exe",
   "cmake.configureSettings": {
-    "CMAKE_CXX_COMPILER": "C:/msys64/ucrt64/bin/g++.exe",
-    "CMAKE_MAKE_PROGRAM": "C:/msys64/ucrt64/bin/ninja.exe",
-    "CMAKE_PREFIX_PATH": "C:/msys64/ucrt64"
+    "CMAKE_CXX_COMPILER": "C:/GraphicsLab/ucrt64/bin/g++.exe",
+    "CMAKE_MAKE_PROGRAM": "C:/GraphicsLab/ucrt64/bin/ninja.exe",
+    "CMAKE_PREFIX_PATH": "C:/GraphicsLab/ucrt64"
   },
   "cmake.buildDirectory": "${workspaceFolder}/build"
 }

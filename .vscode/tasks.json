@@ -4,21 +4,21 @@
     {
       "label": "AquaLife: configure",
       "type": "shell",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "C:/GraphicsLab/ucrt64/bin/cmake.exe",
       "args": [
         "-S", "${workspaceFolder}",
         "-B", "${workspaceFolder}/build",
         "-G", "Ninja",
-        "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe",
-        "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe",
-        "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64"
+        "-DCMAKE_CXX_COMPILER=C:/GraphicsLab/ucrt64/bin/g++.exe",
+        "-DCMAKE_MAKE_PROGRAM=C:/GraphicsLab/ucrt64/bin/ninja.exe",
+        "-DCMAKE_PREFIX_PATH=C:/GraphicsLab/ucrt64"
       ],
       "problemMatcher": []
     },
     {
       "label": "AquaLife: build",
       "type": "shell",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "C:/GraphicsLab/ucrt64/bin/cmake.exe",
       "args": ["--build", "${workspaceFolder}/build"],
       "dependsOn": "AquaLife: configure",
       "group": {
@@ -30,11 +30,11 @@
     {
       "label": "AquaLife: run",
       "type": "shell",
-      "command": "${workspaceFolder}/build/AquaLife.exe",
+      "command": "${workspaceFolder}/build/aqualife.exe",
       "dependsOn": "AquaLife: build",
       "options": {
         "env": {
-          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+          "PATH": "C:\\GraphicsLab\\ucrt64\\bin;${env:PATH}"
         }
       },
       "problemMatcher": []

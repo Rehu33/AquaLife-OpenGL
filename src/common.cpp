@@ -8,6 +8,7 @@ const float WATER_LEVEL = TANK_HEIGHT - 0.35f;
 float globalTime = 0.0f;
 bool isPaused = false;
 bool isNight = false;
+float dayFactor = 1.0f;
 
 std::vector<Bubble> bubbles;
 std::vector<Plant> plants;

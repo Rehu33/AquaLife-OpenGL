@@ -21,7 +21,7 @@ struct FishSpecies {
     float dorsalHeight;     // height of the top fin
 };
 
-// Ready-made species (inspired by the reference picture)
+// Ready-made species
 FishSpecies speciesGoldfish();
 FishSpecies speciesTallStriped();
 FishSpecies speciesYellow();
@@ -29,6 +29,13 @@ FishSpecies speciesRedLine();
 FishSpecies speciesRedBack();
 FishSpecies speciesBlueStriped();
 FishSpecies speciesBlueYellowTail();
+FishSpecies speciesClownfish();     // new
+FishSpecies speciesPurpleFairy();   // new
+FishSpecies speciesBlueTang();   
+FishSpecies speciesYellowTang();
+FishSpecies speciesMoorishIdol();  
+FishSpecies speciesBlueDamsel();
+FishSpecies speciesBlackWhiteStriped(); // new
 
 // ---------- Fish body geometry helpers ----------
 float profileR(float u);

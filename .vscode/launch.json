@@ -5,19 +5,19 @@
       "name": "AquaLife: build and debug",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/build/AquaLife.exe",
+      "program": "${workspaceFolder}/build/aqualife.exe",
       "args": [],
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [
         {
           "name": "PATH",
-          "value": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+          "value": "C:\\GraphicsLab\\ucrt64\\bin;${env:PATH}"
         }
       ],
       "externalConsole": true,
       "MIMode": "gdb",
-      "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
+      "miDebuggerPath": "C:\\GraphicsLab\\ucrt64\\bin\\gdb.exe",
       "preLaunchTask": "AquaLife: build",
       "setupCommands": [
         {
@@ -34,8 +34,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/rehab/OneDrive/Documents/Projects/Aqualife project",
-      "program": "c:/Users/rehab/OneDrive/Documents/Projects/Aqualife project/build/Debug/outDebug",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/build/aqualife.exe",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

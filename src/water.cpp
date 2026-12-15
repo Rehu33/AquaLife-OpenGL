@@ -1,21 +1,22 @@
 #include "water.h"
 #include <cmath>
+#include <GL/freeglut.h>
 
-// Two overlapping sine waves in different directions give a more natural ripple.
-// Wave 1: broad, slow swell.  Wave 2: smaller, faster ripples.
+// Three low-amplitude waves combined. Average height stays at WATER_LEVEL.
 static float waveY(float x, float z, float t) {
-    float w1 = std::sin(t * 2.0f + x * 0.5f + z * 0.4f) * 0.20f;
-    float w2 = std::sin(t * 3.5f - x * 1.2f + z * 0.9f) * 0.07f;
-    return WATER_LEVEL + w1 + w2;
+    float w1 = std::sin(t * 1.6f + x * 0.45f + z * 0.35f) * 0.16f;
+    float w2 = std::sin(t * 2.7f - x * 0.90f + z * 0.70f) * 0.06f;
+    float w3 = std::sin(t * 4.1f + x * 1.70f - z * 1.30f) * 0.02f;
+    return WATER_LEVEL + w1 + w2 + w3;
 }
 
-// Normal = (-dy/dx, 1, -dy/dz), then normalized.
 static V3 waveNormal(float x, float z, float t) {
-    float c1 = std::cos(t * 2.0f + x * 0.5f + z * 0.4f) * 0.20f;
-    float c2 = std::cos(t * 3.5f - x * 1.2f + z * 0.9f) * 0.07f;
+    float c1 = std::cos(t * 1.6f + x * 0.45f + z * 0.35f) * 0.16f;
+    float c2 = std::cos(t * 2.7f - x * 0.90f + z * 0.70f) * 0.06f;
+    float c3 = std::cos(t * 4.1f + x * 1.70f - z * 1.30f) * 0.02f;
 
-    float dydx = c1 * 0.5f + c2 * (-1.2f);
-    float dydz = c1 * 0.4f + c2 * 0.9f;
+    float dydx = c1 * 0.45f + c2 * (-0.90f) + c3 * 1.70f;
+    float dydz = c1 * 0.35f + c2 * 0.70f    + c3 * (-1.30f);
 
     V3 n = { -dydx, 1.0f, -dydz };
     float len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);
@@ -23,28 +24,36 @@ static V3 waveNormal(float x, float z, float t) {
 }
 
 void drawWaterSurface() {
-    const int gridX = 40;
-    const int gridZ = 30;
-
-    GLfloat waterColor[] = { 0.45f, 0.80f, 1.0f, 0.70f };
-    GLfloat waterSpec[]  = { 1.0f, 1.0f, 1.0f, 1.0f };
-
-    glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE, waterColor);
-    glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, waterSpec);
-    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 100.0f);
+    // Saves and restores depth mask, fog, lighting and colour state.
+    glPushAttrib(GL_ENABLE_BIT | GL_DEPTH_BUFFER_BIT | GL_CURRENT_BIT | GL_LIGHTING_BIT);
 
     glDisable(GL_FOG);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDepthMask(GL_FALSE);
 
+    // Cool blue by day, deeper blue at night
+    GLfloat waterColor[4] = {
+        mixf(0.20f, 0.50f, dayFactor),
+        mixf(0.42f, 0.85f, dayFactor),
+        mixf(0.70f, 1.00f, dayFactor),
+        0.55f
+    };
+    GLfloat waterSpec[4] = { 0.9f, 0.9f, 0.9f, 1.0f };
+    glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE, waterColor);
+    glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, waterSpec);
+    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 80.0f);
+
+    const int gridX = 40;
+    const int gridZ = 30;
+    const float x0 = -TANK_WIDTH / 2.0f, z0 = -TANK_DEPTH / 2.0f;
+    const float dx = TANK_WIDTH / gridX, dz = TANK_DEPTH / gridZ;
+
     glBegin(GL_QUADS);
     for (int i = 0; i < gridX; i++) {
         for (int j = 0; j < gridZ; j++) {
-            float x1 = -TANK_WIDTH / 2 + (TANK_WIDTH * i) / gridX;
-            float x2 = -TANK_WIDTH / 2 + (TANK_WIDTH * (i + 1)) / gridX;
-            float z1 = -TANK_DEPTH / 2 + (TANK_DEPTH * j) / gridZ;
-            float z2 = -TANK_DEPTH / 2 + (TANK_DEPTH * (j + 1)) / gridZ;
+            float x1 = x0 + i * dx,       x2 = x1 + dx;
+            float z1 = z0 + j * dz,       z2 = z1 + dz;
 
             V3 n;
             n = waveNormal(x1, z2, globalTime); glNormal3f(n.x, n.y, n.z);
@@ -62,6 +71,5 @@ void drawWaterSurface() {
     }
     glEnd();
 
-    glDepthMask(GL_TRUE);
-    glEnable(GL_FOG);
+    glPopAttrib();
 }

@@ -33,7 +33,7 @@ static FishSpecies baseSpecies() {
     return s;
 }
 
-// ---------- species presets ----------
+// ---------- species presets (original) ----------
 
 FishSpecies speciesGoldfish() {
     FishSpecies s = baseSpecies();
@@ -42,7 +42,7 @@ FishSpecies speciesGoldfish() {
     setRGB(s.fin,    1.00f, 0.62f, 0.30f);
     setRGB(s.accent, 1.00f, 1.00f, 1.00f);
     s.backStart = -0.1f;
-    s.stripeCount = 1;            // one wide white patch
+    s.stripeCount = 1;
     s.stripeHalfWidth = 0.14f;
     s.tailFork = 0.15f;
     s.dorsalHeight = 0.55f;
@@ -61,7 +61,7 @@ FishSpecies speciesTallStriped() {
     s.stripeCount = 6;
     s.stripeHalfWidth = 0.028f;
     s.tailFork = 0.30f;
-    s.dorsalHeight = 0.60f;       // was 0.85, smaller fin
+    s.dorsalHeight = 0.60f;
     return s;
 }
 
@@ -110,10 +110,10 @@ FishSpecies speciesBlueStriped() {
     setRGB(s.accent, 0.20f, 0.30f, 0.55f);
     s.heightScale = 1.05f;
     s.widthScale = 0.85f;
-    s.stripeCount = 3;            // was 5, fewer stripes
+    s.stripeCount = 3;
     s.stripeHalfWidth = 0.035f;
     s.tailFork = 0.30f;
-    s.dorsalHeight = 0.45f;       // was 0.60, smaller fin
+    s.dorsalHeight = 0.45f;
     return s;
 }
 
@@ -129,18 +129,126 @@ FishSpecies speciesBlueYellowTail() {
     return s;
 }
 
+
+// ---------- reference species (one copy each) ----------
+
+// ---------- reference species (matched to the tank photo) ----------
+
+FishSpecies speciesClownfish() {
+    FishSpecies s = baseSpecies();
+    setRGB(s.body,   1.00f, 0.42f, 0.05f);   // bright orange
+    setRGB(s.belly,  1.00f, 0.50f, 0.10f);
+    setRGB(s.fin,    1.00f, 0.48f, 0.08f);
+    setRGB(s.accent, 1.00f, 1.00f, 1.00f);   // white bands
+    s.heightScale = 1.00f;
+    s.widthScale  = 0.95f;
+    s.backStart   = -0.1f;
+    s.stripeCount = 3;
+    s.stripeHalfWidth = 0.07f;               // wider white bands
+    s.tailFork    = 0.05f;                   // rounded tail
+    s.dorsalHeight = 0.35f;
+    return s;
+}
+
+FishSpecies speciesBlueTang() {
+    FishSpecies s = baseSpecies();
+    setRGB(s.body,   0.08f, 0.28f, 0.90f);   // royal blue
+    setRGB(s.belly,  0.20f, 0.42f, 0.95f);
+    setRGB(s.fin,    0.98f, 0.86f, 0.08f);   // bright yellow tail
+    setRGB(s.accent, 0.02f, 0.02f, 0.06f);   // dark marking
+    s.heightScale = 1.10f;
+    s.widthScale  = 0.55f;                   // flattened body
+    s.backStart   = -0.2f;
+    s.lateralLine = true;
+    s.tailFork    = 0.30f;
+    s.dorsalHeight = 0.40f;
+    return s;
+}
+
+FishSpecies speciesYellowTang() {
+    FishSpecies s = baseSpecies();
+    setRGB(s.body,   1.00f, 0.90f, 0.12f);   // solid bright yellow
+    setRGB(s.belly,  1.00f, 0.92f, 0.25f);
+    setRGB(s.fin,    1.00f, 0.92f, 0.18f);
+    s.heightScale = 1.20f;
+    s.widthScale  = 0.75f;
+    s.backStart   = -0.3f;
+    s.tailFork    = 0.20f;
+    s.dorsalHeight = 0.55f;
+    return s;
+}
+
+FishSpecies speciesMoorishIdol() {
+    // Banner-style fish: black body, white band, yellow edging
+    FishSpecies s = baseSpecies();
+    setRGB(s.body,   0.04f, 0.04f, 0.05f);
+    setRGB(s.belly,  0.96f, 0.96f, 0.96f);
+    setRGB(s.fin,    0.04f, 0.04f, 0.05f);
+    setRGB(s.accent, 1.00f, 0.88f, 0.20f);
+    s.heightScale = 1.35f;
+    s.widthScale  = 0.65f;
+    s.backStart   = -0.4f;
+    s.stripeCount = 4;
+    s.stripeHalfWidth = 0.05f;
+    s.tailFork    = 0.40f;
+    s.dorsalHeight = 0.90f;
+    return s;
+}
+
+FishSpecies speciesPurpleFairy() {
+    // Small purple dottyback
+    FishSpecies s = baseSpecies();
+    setRGB(s.body,   0.55f, 0.15f, 0.85f);
+    setRGB(s.belly,  0.70f, 0.30f, 0.90f);
+    setRGB(s.fin,    0.75f, 0.35f, 0.95f);
+    s.heightScale = 0.80f;
+    s.widthScale  = 0.80f;
+    s.backStart   = -0.2f;
+    s.tailFork    = 0.30f;
+    s.dorsalHeight = 0.45f;
+    return s;
+}
+
+FishSpecies speciesBlueDamsel() {
+    // Blue body with white bands
+    FishSpecies s = baseSpecies();
+    setRGB(s.body,   0.15f, 0.45f, 0.95f);
+    setRGB(s.belly,  0.85f, 0.92f, 1.00f);
+    setRGB(s.fin,    0.20f, 0.45f, 0.95f);
+    setRGB(s.accent, 0.95f, 0.97f, 1.00f);
+    s.heightScale = 0.85f;
+    s.widthScale  = 0.85f;
+    s.stripeCount = 3;
+    s.stripeHalfWidth = 0.05f;
+    s.tailFork    = 0.30f;
+    s.dorsalHeight = 0.40f;
+    return s;
+}
+
+FishSpecies speciesBlackWhiteStriped() {
+    // Black and white vertical bands
+    FishSpecies s = baseSpecies();
+    setRGB(s.body,   0.05f, 0.05f, 0.06f);
+    setRGB(s.belly,  0.92f, 0.92f, 0.92f);
+    setRGB(s.fin,    0.05f, 0.05f, 0.06f);
+    setRGB(s.accent, 0.95f, 0.95f, 0.95f);
+    s.heightScale = 0.95f;
+    s.widthScale  = 0.80f;
+    s.stripeCount = 4;
+    s.stripeHalfWidth = 0.04f;
+    s.tailFork    = 0.30f;
+    s.dorsalHeight = 0.50f;
+    return s;
+}
+
 // ---------- Fish body geometry helpers ----------
 
 float profileR(float u) {
     u = clamp01(u);
-
-    float f = std::pow(u, 0.65f);
+    float f = std::pow(u, 0.85f);
     float s = std::sin((float)M_PI * f);
-
     if (s < 0.0f) s = 0.0f;
-
-    // Slim, streamlined fish body
-    return 0.055f + 0.43f * std::pow(s, 0.9f);
+    return 0.04f + 0.44f * std::pow(s, 0.65f);
 }
 
 float lateralOffset(float u, float phase) {
@@ -187,7 +295,7 @@ static float tailLength(float a, float fork) {
     return 1.25f * (1.0f - fork * edge * edge);
 }
 
-// ---------- Scale texture (Step C) ----------
+// ---------- Scale texture ----------
 
 // Grey scale-pattern texture, built once in code. No image file needed.
 static GLuint scaleTexture() {
@@ -222,7 +330,7 @@ static GLuint scaleTexture() {
     return tex;
 }
 
-// ---------- Mouth and gill cover (Step D) ----------
+// ---------- Mouth and gill cover ----------
 
 // Moves a body point slightly outward so the line does not flicker on the body.
 static V3 pushOut(V3 p, float u, float phase, float amount) {
@@ -343,14 +451,14 @@ void Fish::applyVertexColor(float u, float v) const {
     float c[3];
     for (int k = 0; k < 3; k++) c[k] = lerpf(style.belly[k], style.body[k], dorsal);
 
-    // vertical stripes (softer than before)
+    // vertical stripes
     for (int s = 0; s < style.stripeCount; s++) {
         float center = (style.stripeCount == 1)
             ? 0.50f
             : 0.24f + 0.52f * s / (float)(style.stripeCount - 1);
         float m = 1.0f - std::fabs(u - center) / style.stripeHalfWidth;
         if (m > 0.0f) {
-            m = smooth(m) * 0.45f;   // was 0.85
+            m = smooth(m) * 0.45f;
             for (int k = 0; k < 3; k++) c[k] = lerpf(c[k], style.accent[k], m);
         }
     }
@@ -596,7 +704,7 @@ void Fish::draw() {
 
     drawBody(wavePhase);
     drawEyes(wavePhase);
-    drawHeadDetails(wavePhase, style);       // Step D: mouth and gill
+    drawHeadDetails(wavePhase, style);
 
     setFinMaterial(style.fin[0], style.fin[1], style.fin[2]);
     drawDorsalFin(wavePhase);
