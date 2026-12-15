@@ -13,7 +13,20 @@ extern const float TANK_HEIGHT;
 extern const float TANK_DEPTH;
 extern const float WATER_LEVEL;
 
-// Aquarium sits at the centre of the room, on the table.
+// Oceanarium & curved walkable tunnel dimensions (Phase 2)
+extern const float OCEAN_WIDTH;
+extern const float OCEAN_DEPTH;
+extern const float OCEAN_HEIGHT;
+extern const float OCEAN_WATER_LEVEL;
+
+extern const float TUNNEL_RADIUS;
+extern const float TUNNEL_CURB_H;
+extern const float TUNNEL_LENGTH;
+extern const float TUNNEL_HALF_LEN;
+extern const float TUNNEL_WALK_MAX_X;
+extern const float TUNNEL_EYE_HEIGHT;
+
+// Aquarium sits at the centre of the room / oceanarium.
 const float AQ_X = 0.0f;
 const float AQ_Z = 0.0f;
 
@@ -40,3 +53,15 @@ inline V3 v3cross(V3 a, V3 b) {
 }
 inline float clamp01(float t) { return t < 0.0f ? 0.0f : (t > 1.0f ? 1.0f : t); }
 inline float mixf(float a, float b, float t) { return a + (b - a) * t; }
+
+// ---------- Tunnel spatial helpers ----------
+
+// True if (x, z) falls inside the tunnel's seabed footprint (curbs + portals).
+bool isInsideTunnelFootprint(float x, float z, float margin = 0.0f);
+
+// True if 3D point (x, y, z) lies inside the tunnel cylinder/curb volume (+ margin).
+bool isInsideTunnelVolume(float x, float y, float z, float margin = 0.0f);
+
+// Computes outward repulsion vector if (x, y, z) is within `margin` of the tunnel
+// exterior. Returns true when steering away from the tunnel is needed.
+bool tunnelRepulsion(float x, float y, float z, float margin, V3& outPush);

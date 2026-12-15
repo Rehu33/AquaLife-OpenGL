@@ -1,10 +1,10 @@
 #pragma once
 
-// Create the underwater particles.
+// Create the underwater suspended particles across the oceanarium.
 void initParticles();
 
 // Update particle positions using elapsed time.
 void updateParticles(float dt);
 
-// Draw particles inside the aquarium.
+// Draw particles inside the oceanarium (excluding the walkable tunnel).
 void drawParticles();

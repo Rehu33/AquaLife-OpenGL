@@ -48,7 +48,7 @@ public:
     float x, y, z;
     float heading, targetHeading;
     float speed;
-    float cruiseY, verticalPhase, turnTimer;
+    float cruiseY, verticalPhase, turnTimer, avoidTimer;
     float tailAngle, finAngle;
     float wavePhase;
     float sizeScale;
